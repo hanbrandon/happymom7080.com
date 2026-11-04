@@ -20,6 +20,7 @@ export default function Contact() {
     phone: '',
     serviceType: '',
     location: '',
+    dueDate: '',
     weeks: '',
     message: ''
   });
@@ -351,11 +352,11 @@ export default function Contact() {
                         {t('location')}
                       </label>
                       <div className="relative">
-                        <input 
+                        <input
                           id="contact-location"
                           name="location"
                           suppressHydrationWarning
-                          type="text" 
+                          type="text"
                           value={formData.location}
                           onFocus={() => setFocusedField('location')}
                           onBlur={() => setFocusedField(null)}
@@ -363,10 +364,36 @@ export default function Contact() {
                           className="w-full h-auto bg-transparent border-b border-black/10 rounded-none px-0 pt-2 pb-3 focus:ring-0 transition-all text-gray-900 font-medium text-xl placeholder:text-gray-300 outline-none"
                           placeholder={t('placeholderLocation')}
                         />
-                        <motion.div 
-                          className="absolute bottom-0 left-0 h-0.5 bg-black" 
+                        <motion.div
+                          className="absolute bottom-0 left-0 h-0.5 bg-black"
                           initial={{ width: 0 }}
                           animate={{ width: focusedField === 'location' ? '100%' : 0 }}
+                          transition={{ duration: 0.4, ease: "easeInOut" }}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Due Date */}
+                    <div className="space-y-3">
+                      <label htmlFor="contact-due-date" className={`text-xs font-bold uppercase tracking-widest transition-colors ${focusedField === 'dueDate' ? 'text-black' : 'text-gray-400'}`}>
+                        {t('dueDate')}
+                      </label>
+                      <div className="relative">
+                        <input
+                          id="contact-due-date"
+                          name="dueDate"
+                          suppressHydrationWarning
+                          type="date"
+                          value={formData.dueDate}
+                          onFocus={() => setFocusedField('dueDate')}
+                          onBlur={() => setFocusedField(null)}
+                          onChange={(e) => setFormData({...formData, dueDate: e.target.value})}
+                          className="w-full h-auto bg-transparent border-b border-black/10 rounded-none px-0 pt-2 pb-3 focus:ring-0 transition-all text-gray-900 font-medium text-xl outline-none"
+                        />
+                        <motion.div
+                          className="absolute bottom-0 left-0 h-0.5 bg-black"
+                          initial={{ width: 0 }}
+                          animate={{ width: focusedField === 'dueDate' ? '100%' : 0 }}
                           transition={{ duration: 0.4, ease: "easeInOut" }}
                         />
                       </div>

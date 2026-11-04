@@ -13,6 +13,7 @@
   "phone": "전화번호",
   "serviceType": "원하는 서비스",
   "location": "희망/거주 지역",
+  "dueDate": "출산 예정일",
   "weeks": "서비스 이용 기간",
   "message": "문의 내용",
   "placeholderFirstName": "이름을 입력하세요",
