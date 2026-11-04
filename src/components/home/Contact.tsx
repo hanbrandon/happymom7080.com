@@ -346,6 +346,7 @@ export default function Contact() {
                       </div>
                     </div>
 
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                     {/* Location */}
                     <div className="space-y-3">
                       <label htmlFor="contact-location" className={`text-xs font-bold uppercase tracking-widest transition-colors ${focusedField === 'location' ? 'text-black' : 'text-gray-400'}`}>
@@ -397,6 +398,7 @@ export default function Contact() {
                           transition={{ duration: 0.4, ease: "easeInOut" }}
                         />
                       </div>
+                    </div>
                     </div>
 
                     {/* Message */}
